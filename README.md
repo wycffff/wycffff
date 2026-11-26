@@ -12,7 +12,7 @@ Software developer in Turku, Finland · BEng in ICT (Data Engineering and AI), T
 
 <img src="https://wycffff.github.io/assets/silto-real.webp" alt="Silto live test" width="220" align="right">
 
-Two people, one phone: a Chinese and a Finnish speaker talk face to face – at the doctor's, at school, at an office counter – and AI listens, translates and speaks. Nothing is stored. Very few tools exist for this language pair. **I designed and built the whole product on my own.**
+Two people, one phone: a Chinese and a Finnish speaker talk face to face – at the doctor's, at school, at an office counter. Speech recognition, an LLM translator and speech synthesis work together in about one second. Very few tools exist for this language pair. **I designed and built the whole product on my own.**
 
 **Hard problems I solved**
 
@@ -20,9 +20,9 @@ Two people, one phone: a Chinese and a Finnish speaker talk face to face – at 
 - **Chinese sentence breaking** – no spaces, so a whole passage looked like one word → Unicode word segmentation, full sentences translated together.
 - **Jumping text** – only confirmed speech goes to the **OpenAI API** for translation; drafts are display-only; late corrections replace earlier lines.
 - **Medical accuracy** – a test set for negations, numbers, doses and units decides the translation model.
-- **Who is speaking?** – automatic language detection, no buttons.
+- **Which language is being spoken?** – an automatic direction decision, first three layers, then simplified to two (Azure language ID + LLM check) with a leaner server pipeline.
 
-`Flutter` `Node.js` `WebSocket` `Speechmatics` `Azure Speech` `OpenAI API` `PostgreSQL` `Stripe` `Azure` · 500+ automated tests
+`Flutter` `Node.js` `WebSocket` `Speechmatics` `Azure Speech` `OpenAI API` `PostgreSQL` `Stripe` `Azure` · ≈1 s speech-to-translation · 500+ automated tests
 
 <br clear="right">
 
@@ -36,17 +36,17 @@ Two people, one phone: a Chinese and a Finnish speaker talk face to face – at 
 |:-:|:-:|:-:|:-:|
 | <img src="https://wycffff.github.io/assets/weld-1-drawing.webp" height="120"> | <img src="https://wycffff.github.io/assets/weld-2-topology.webp" height="120"> | <img src="https://wycffff.github.io/assets/weld-4-intermediate.webp" height="120"> | <img src="https://wycffff.github.io/assets/weld-5-mesh.webp" height="80"> |
 
-- **Topology + vision-language model:** VLMs alone put weld boxes in the wrong place, so the pipe network is extracted as a graph to locate welds while the VLM and OCR read labels and double-check. Every weld and drawing number found on our test drawings.
-- **2D → 3D through an AI intermediate layer:** topology → local LLM writes constraints → FLUX renders a realistic pipe → TripoSR builds the mesh.
-- **Telegram agent (OpenAI tool calling):** field workers send a photo, confirm welds, report progress by chat and ask *"Who welded W03?"*
+- **No two drawings are alike:** there is no common standard – every company and factory draws its own way, so vision-language models could not reliably find welds on drawings they had never seen. I extract the pipe network as a graph (pipes, bends, junctions), which is the same in every style; on that structure the VLM and OCR read labels and locate welds. Every weld and drawing number found on our test drawings.
+- **2D → 3D:** image-to-3D models are transformers trained on photos of real objects – black lines on white paper mean nothing to them. Working back from how they read images, I defined the ideal input picture; a local LLM turns the topology into constraints, FLUX generates that picture and TripoSR builds the 3D model.
+- **Field use:** a Telegram agent (OpenAI tool calling) records welds, progress and photos by chat.
 
 ---
 
-## 🎙️ AI Interview – a questionnaire that listens and asks back
+## 🎙️ AI Interview – from demo to commercial-grade SaaS
 
 *Internship, INSIGHT Lab, Turku UAS · main developer · [product video](https://wycffff.github.io/#interview)*
 
-People answer by speaking; the AI decides whether to ask a follow-up (within limits staff set), extracts structured answers and writes reports. Self-hosted with local Whisper + Ollama or cloud APIs, crash-safe background jobs, one-command install, English and Finnish.
+People answer a questionnaire by speaking; the AI asks follow-up questions within limits staff set and writes the report. I took a simple demo to a product an organisation can run any way its business needs: **local AI (Whisper + Ollama) or cloud APIs, own server, a laptop or Kubernetes (CSC Rahti)**, staff roles, versioned questionnaires, invitation links and QR codes, English and Finnish, PDF / Word / JSON reports, crash-safe jobs, privacy controls and full manuals.
 
 `Next.js` `TypeScript` `PostgreSQL` `Docker` `Whisper` `Ollama` `OpenAI API`
 
@@ -54,7 +54,7 @@ People answer by speaking; the AI decides whether to ask a follow-up (within lim
 
 ## 🪰 [Can a fly brain drive a car?](https://wycffff.github.io/fly-connectome-driving/) – bachelor's thesis
 
-A neural network built from the real wiring of a fruit-fly brain (176,422 neurons, 6.3 M connections) learns to steer a simulated car from camera images with reinforcement learning. `PyTorch` `PPO` `CSC supercomputers`
+I'm not a biologist – but with AI and machine learning I can explore frontier biology. A neural network built from the real wiring of a fruit-fly brain (176,422 neurons) learns to steer a simulated car from camera images with reinforcement learning – 32 simulators in parallel on one GPU of CSC's Roihu supercomputer, 238 recorded experiments. `PyTorch` `PPO` `CSC Roihu` `Slurm`
 
 ---
 
